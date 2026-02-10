@@ -9,7 +9,7 @@ exports.getNoteById = (req, res) => {
   const id = parseInt(req.params.id);
   const note = Notes.getById(id);
   if (!note) {
-    return res.status(404).json({ error: 'Note not found' });
+    return res.status(404).json({ error: 'Note Not Found' });
   }
   res.json(note);
 };
