@@ -22,3 +22,15 @@ exports.updateNote = (req, res) => {
   }
   res.json(updated);
 };
+
+
+exports.deleteNote = (req, res) => {
+  const id = parseInt(req.params.id);
+  const deleted = Notes.delete(id);
+
+  if (!deleted) {
+    return res.status(404).json({ error: 'Note not found' });
+  }
+
+  res.status(204).send();
+};
